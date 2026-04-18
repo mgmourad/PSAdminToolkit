@@ -36,11 +36,54 @@
     PowerShellVersion = '5.1'
 
     # Functions to export from this module.
-    # This list is AUTO-MAINTAINED by Update-PSAdminToolkitExports.ps1 — do not
-    # edit by hand. Placeholder entries are intentionally left empty until the
-    # first port pass completes.
+    # Kept in sync with the files under Public\ by Update-PSAdminToolkitExports.ps1.
+    # Private helpers under Private\ (and nested helpers inside public wizard
+    # files) are deliberately NOT exported.
     FunctionsToExport = @(
-        'Initialize-PSAdminToolkit'
+        'Add-PSATAADDeviceCollection',
+        'Add-PSATDeviceToCollection',
+        'Get-PSATAppDeploymentErrorInfo',
+        'Get-PSATAppDeploymentInfo',
+        'Get-PSATApplicationInfo',
+        'Get-PSATBIOSConfig',
+        'Get-PSATBIOSInfo',
+        'Get-PSATBIOSVersion',
+        'Get-PSATBitLockerRecoveryKey',
+        'Get-PSATCollectionMembership',
+        'Get-PSATDevice',
+        'Get-PSATDeviceCollectionMembers',
+        'Get-PSATDeviceSpecs',
+        'Get-PSATDiskSpace',
+        'Get-PSATEncryptionStatus',
+        'Get-PSATIPAddress',
+        'Get-PSATInstalledSoftware',
+        'Get-PSATLastBootTime',
+        'Get-PSATMDEDevice',
+        'Get-PSATMonitorInfo',
+        'Get-PSATOSDFailureInfo',
+        'Get-PSATOSDFailures',
+        'Get-PSATOSDStarted',
+        'Get-PSATOSDStatus',
+        'Get-PSATPatchInstallStatus',
+        'Get-PSATPatchReport',
+        'Get-PSATPatchStatus',
+        'Get-PSATPatchTSFailures',
+        'Get-PSATPatchTSNotStarted',
+        'Get-PSATPatchesBySUG',
+        'Get-PSATPingStatus',
+        'Get-PSATRegQuery',
+        'Get-PSATSNOWAssetInfo',
+        'Get-PSATTSInfo',
+        'Get-PSATUserInfo',
+        'Get-PSATWin11ReadinessInfo',
+        'Initialize-PSAdminToolkit',
+        'New-PSATApplication',
+        'New-PSATPSADT',
+        'New-PSATSoftwareDeployment',
+        'New-PSATSoftwareTest',
+        'Remove-PSATOldSUGs',
+        'Test-PSATReadiness',
+        'Test-PSATUDIWizard'
     )
 
     # Cmdlets to export from this module.
@@ -67,7 +110,7 @@
             ProjectUri   = 'https://github.com/mgmourad/PSAdminToolkit'
 
             # ReleaseNotes of this module
-            ReleaseNotes = 'Initial scaffold release. No public functions ported yet beyond Initialize-PSAdminToolkit.'
+            ReleaseNotes = 'v0.1.0 - First port pass complete. 43 public functions across SCCM / MDE / Network / System. WMI-only. Windows PowerShell 5.1 (Desktop) target.'
 
         } # End of PSData hashtable
 

@@ -21,11 +21,10 @@ function New-PSATSoftwareTest {
       7. Mirroring the VM run folder to the SCCM store via robocopy.
       8. Optionally opening Invoke-CMRemoteControl to the VM.
 
-    The original NTTA implementation hardcoded the SCCM store path
-    (\\nttavmsccm01\SCCMStore\Application). That path is now supplied via
-    -SCCMStoreRoot, defaulting to $script:SCCMStoreRoot when the toolkit
-    initialized it. The initial VM-discovery call to Get-NTTADevice has
-    been replaced with Get-PSATDevice.
+    The legacy implementation hardcoded the SCCM store path (an internal
+    file-server UNC). That path is now supplied via -SCCMStoreRoot,
+    defaulting to $script:SCCMStoreRoot when the toolkit initialized it.
+    The initial VM-discovery call has been generalized to Get-PSATDevice.
 
 .PARAMETER SCCMStoreRoot
     UNC path to the SCCM application content-source root. Defaults to
@@ -33,8 +32,8 @@ function New-PSATSoftwareTest {
 
 .PARAMETER DeviceFilterHostname
     Optional filter string passed to Get-PSATDevice when listing candidate
-    test VMs. Defaults to 'V-' (the NTTA VM naming prefix was V-420; leave
-    the default or supply an appropriate filter for the target environment).
+    test VMs. Defaults to 'V-' (a common VM hostname prefix); supply an
+    appropriate filter for the target environment.
 
 .EXAMPLE
     PS> New-PSATSoftwareTest

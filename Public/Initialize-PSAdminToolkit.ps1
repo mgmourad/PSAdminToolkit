@@ -17,6 +17,7 @@ function Initialize-PSAdminToolkit {
         $script:CMServer                   - SMS provider FQDN
         $script:CMSiteCode                 - 3-character ConfigMgr site code
         $script:SMSNS                      - WMI namespace 'root\sms\Site_<code>'
+        $script:SCCMStoreRoot              - UNC path to the SCCM content source root
         $script:TenantId                   - Entra ID tenant GUID
         $script:ClientId                   - App registration client ID
         $script:ClientSecret               - App registration client secret (SecureString)
@@ -42,6 +43,11 @@ function Initialize-PSAdminToolkit {
     [System.Security.SecureString]. To supply it interactively, use
     Read-Host -AsSecureString. The plaintext value is never stored on disk by
     this module.
+
+.PARAMETER SCCMStoreRoot
+    Optional UNC path to the SCCM content source root used by packaging
+    helpers (e.g. New-PSATSoftwareTest, New-PSATPSADT). Example:
+    '\\fs01\SCCMStore\Application'.
 
 .PARAMETER PassThru
     If specified, emits a [pscustomobject] summarizing the initialized state
@@ -102,6 +108,10 @@ function Initialize-PSAdminToolkit {
         [Parameter(Mandatory = $false)]
         [System.Security.SecureString] $ClientSecret,
 
+        [Parameter(Mandatory = $false)]
+        [ValidateNotNullOrEmpty()]
+        [string] $SCCMStoreRoot,
+
         [switch] $PassThru
     )
 
@@ -139,6 +149,12 @@ function Initialize-PSAdminToolkit {
             Write-Verbose 'Set $script:ClientSecret (SecureString, value redacted).'
         }
 
+        # --- Packaging / content source ----------------------------------
+        if ($PSBoundParameters.ContainsKey('SCCMStoreRoot')) {
+            $script:SCCMStoreRoot = $SCCMStoreRoot
+            Write-Verbose "Set `$script:SCCMStoreRoot = '$SCCMStoreRoot'"
+        }
+
         $script:PSAdminToolkitInitialized = $true
     }
 
@@ -148,6 +164,7 @@ function Initialize-PSAdminToolkit {
                 CMServer         = $script:CMServer
                 CMSiteCode       = $script:CMSiteCode
                 SMSNS            = $script:SMSNS
+                SCCMStoreRoot    = $script:SCCMStoreRoot
                 TenantId         = $script:TenantId
                 ClientId         = $script:ClientId
                 ClientSecretSet  = [bool]$script:ClientSecret

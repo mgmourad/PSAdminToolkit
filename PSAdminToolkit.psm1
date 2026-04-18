@@ -36,6 +36,10 @@ $script:ClientId     = $null
 $script:ClientSecret = $null  # [securestring] once initialized
 $script:GraphToken   = $null  # Cached bearer token object (populated on demand)
 
+# SCCM content source root (UNC path used by New-PSATSoftwareTest and other
+# packaging helpers). Populated by Initialize-PSAdminToolkit when supplied.
+$script:SCCMStoreRoot = $null
+
 # Caches populated lazily by functions that need them
 $script:CMTSInfo = $null      # Task sequence package cache for OSD helpers
 $script:TSIDs    = $null
